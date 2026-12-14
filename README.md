@@ -1,6 +1,6 @@
 # WebViewScreenSaver
-[![Build](https://img.shields.io/github/actions/workflow/status/liquidx/webviewscreensaver/ci.yml?branch=master)](https://github.com/liquidx/webviewscreensaver/actions)
-[![GitHub release](https://img.shields.io/github/v/release/liquidx/webviewscreensaver)](https://github.com/liquidx/webviewscreensaver/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/johanlunds/webviewscreensaver/ci.yml?branch=master)](https://github.com/johanlunds/webviewscreensaver/actions)
+[![GitHub release](https://img.shields.io/github/v/release/johanlunds/webviewscreensaver)](https://github.com/johanlunds/webviewscreensaver/releases)
 
 A macOS screen saver that displays a web page or a series of web pages.
 
@@ -13,31 +13,17 @@ A macOS screen saver that displays a web page or a series of web pages.
 
 ## Installation
 
-* Using [brew](https://brew.sh/).&#42;
-
-``` bash
-brew install --cask webviewscreensaver --no-quarantine
-```
-
-* Directly from the [releases](https://github.com/liquidx/webviewscreensaver/releases) page. Unpack and double click to install.&#42;
+* From the [releases](https://github.com/johanlunds/webviewscreensaver/releases/latest) page:
+  1. Download `WebViewScreenSaver.saver.zip` to your Downloads folder and unzip it.
+  2. The bundle is ad-hoc signed, so macOS blocks it. Run this in Terminal:
+     ``` bash
+     xattr -d com.apple.quarantine ~/Downloads/WebViewScreenSaver.saver
+     ```
+  3. Double-click `WebViewScreenSaver.saver` to install.
 
 * From source (requires [Xcode](https://developer.apple.com/xcode/)):
 ``` bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/liquidx/webviewscreensaver/master/install-from-source.sh)"
-```
-
-**&#42;Note**: The package is **adhoc signed** (since v2.2.1, previously unsigned).
-
-`--no-quarantine` disables macOS's Gatekeeper during installation.
-
-Otherwise when opening it the first time you will get multiple security prompts about Apple not being able to verify the software. <br />
-Hit **ok** (cancel in older macOS) and go to **Privacy & Security** and scroll to bottom.<br />
-You'll find a section explaining that "WebViewScreenSaver.saver" was blocked click **Open Anyway**.<br />
-Upon returning to screensaver options you'll get a second prompt that can be confirmed by clicking **Open**.
-
-**Alternative** if you installed it via direct download run the folllowing command to remove the file from quarantine:
-``` bash
-xattr -d com.apple.quarantine WebViewScreenSaver.saver
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/johanlunds/webviewscreensaver/master/install-from-source.sh)"
 ```
 
 ## Configuration
@@ -52,7 +38,7 @@ Passing in a negative time value e.g. `-1` will notify the screensaver to remain
 
 Need some website ideas? Check out suggestions in the [examples](examples.json). (feel free to suggest others)
 
-The example file can also be used with the **fetch URLs** feature: `https://raw.githubusercontent.com/liquidx/webviewscreensaver/master/examples.json`
+The example file can also be used with the **fetch URLs** feature: `https://raw.githubusercontent.com/johanlunds/webviewscreensaver/master/examples.json`
 
 Local **absolute** paths can also be used as an address with or without the `file://` schema.
 
