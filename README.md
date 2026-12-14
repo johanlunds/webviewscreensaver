@@ -5,7 +5,7 @@
 A macOS screen saver that displays a web page or a series of web pages.
 
 > [!IMPORTANT]
-> This is a fork of https://github.com/liquidx/webviewscreensaver that fixes https://github.com/liquidx/webviewscreensaver/issues/97 (and also rewrites to Swift using Claude Code).
+> This is a fork of https://github.com/liquidx/webviewscreensaver that fixes https://github.com/liquidx/webviewscreensaver/issues/97 (and also rewrites to Swift using Claude Code). It also contains 1 process bugfix as well.
 > Fair warning, I have not reviewed the code so use it on your own risk. No support is provided.
 
 > [!WARNING]
