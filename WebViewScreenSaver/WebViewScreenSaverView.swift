@@ -347,7 +347,21 @@ final class WebViewScreenSaverView: ScreenSaverView {
   @objc private func screensaverWillStop(_ notification: Notification) {
     wvssLog(self)
     teardown()
+    quitHostIfRealSaver()
   }
+
+  /// Since Sonoma, macOS keeps the `legacyScreenSaver` host process alive between runs and
+  /// never frees old saver views. On every start it calls `startAnimation()` on all of them
+  /// again, so each run adds one more full-screen web view. Quitting the host when the real
+  /// saver stops makes every run start in a fresh process. Aerial does the same.
+  private func quitHostIfRealSaver() {
+    guard !isPreview, Bundle.main.bundleIdentifier == Self.legacyHostBundleID else { return }
+    wvssLog(self, "quitting \(Self.legacyHostBundleID) so the next run starts fresh")
+    WVSSFileLogger.shared.flush()
+    exit(0)
+  }
+
+  private static let legacyHostBundleID = "com.apple.ScreenSaver.Engine.legacyScreenSaver"
 }
 
 // MARK: - WVSSConfigControllerDelegate

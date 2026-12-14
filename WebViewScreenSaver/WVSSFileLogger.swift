@@ -93,6 +93,11 @@ final class WVSSFileLogger {
     }
   }
 
+  /// Waits until every queued line is written.
+  func flush() {
+    queue.sync {}
+  }
+
   private func rotateLogs() {
     try? fileHandle?.close()
     fileHandle = nil
