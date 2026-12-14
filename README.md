@@ -13,15 +13,17 @@ A macOS screen saver that displays a web page or a series of web pages.
 
 ## Installation
 
-* From the [releases](https://github.com/johanlunds/webviewscreensaver/releases/latest) page:
-  1. Download `WebViewScreenSaver.saver.zip` to your Downloads folder and unzip it.
-  2. The bundle is ad-hoc signed, so macOS blocks it. Run this in Terminal:
-     ``` bash
-     xattr -d com.apple.quarantine ~/Downloads/WebViewScreenSaver.saver
-     ```
-  3. Double-click `WebViewScreenSaver.saver` to install.
+### Option 1 (recommended): From the [releases](https://github.com/johanlunds/webviewscreensaver/releases/latest) page
 
-* From source (requires [Xcode](https://developer.apple.com/xcode/)):
+1. Download `WebViewScreenSaver.saver.zip` to your Downloads folder and unzip it.
+2. The bundle is ad-hoc signed, so macOS blocks it. Run this in Terminal:
+   ``` bash
+   xattr -d com.apple.quarantine ~/Downloads/WebViewScreenSaver.saver
+   ```
+3. Double-click `WebViewScreenSaver.saver` to install.
+
+### Option 2: From source (requires [Xcode](https://developer.apple.com/xcode/))
+
 ``` bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/johanlunds/webviewscreensaver/master/install-from-source.sh)"
 ```
